@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #070913;
+    color: #f3ead8;
+    font-family: 'Lora', serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-magic {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+/* Owl departure flight: smooth takeoff and slow glide */
+@keyframes owlFlyAway {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(25px, -35px) rotate(4deg) scale(1.03);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(360px, -300px) rotate(16deg) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.animate-owl-fly {
+  animation: owlFlyAway 3.6s ease-in-out forwards;
+}
+
+/* Smooth flotation for cards and Snitch */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+/* Shining glow when lampslights on */
+@keyframes lampIgnite {
+  0% { opacity: 0; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0.9; transform: scale(1); }
+}
+
+.animate-lamp-ignite {
+  animation: lampIgnite 1.4s ease-out forwards;
+}
+
+/* 3D card flip utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Magical flash when flipping a card */
+@keyframes cardFlash {
+  0% {
+    box-shadow: 0 0 0px rgba(251, 191, 36, 0);
+  }
+  35% {
+    box-shadow: 0 0 45px rgba(253, 224, 71, 0.85), inset 0 0 25px rgba(253, 224, 71, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+  }
+}
+
+.animate-card-flash {
+  animation: cardFlash 0.9s ease-out forwards;
+}
+
+/* Slower, smoother owl return */
+@keyframes owlReturn {
+  0% {
+    transform: translate(340px, -280px) rotate(16deg) scale(0.35);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-6px, 4px) rotate(-3deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-owl-return {
+  animation: owlReturn 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Slower, immersive magical flash */
+@keyframes screenFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  70% {
+    opacity: 0.85;
+    transform: scale(1.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.animate-screen-flash {
+  animation: screenFlash 1.9s ease-in-out forwards;
+}
+
+/* Slow, steady descent of the cards from off-screen */
+@keyframes cardFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-42vh) rotate(-2deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.animate-card-fall {
+  opacity: 0;
+  animation: cardFall 4.2s ease-in-out forwards;
+}
+
+/* Slow circular orbit for the 5 cards */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Counter-rotation to keep each card upright at all times */
+@keyframes orbitCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbitSpin 42s linear infinite;
+}
+
+.animate-orbit-counter {
+  animation: orbitCounterSpin 42s linear infinite;
+}
+
+/* Smooth pause when hovering over the wheel */
+.orbit-container:hover .animate-orbit,
+.orbit-container:hover .animate-orbit-counter {
+  animation-play-state: paused;
+}
+
+/* Floating ancient magic motes in the background */
+@keyframes magicMoteFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(0.9);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-22px) translateX(8px) scale(1.2);
+    opacity: 0.65;
+  }
+}
+
+.animate-magic-mote {
+  animation: magicMoteFloat var(--mote-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+}
+
+/* Stars rushing past the viewer (sense of flying after the owl) */
+@keyframes starRush {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.9);
+    opacity: 0;
+  }
+}
+
+.animate-star-rush {
+  animation: starRush var(--star-dur, 2.4s) cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+
+/* Owl flying away toward the horizon and fading out */
+@keyframes owlChaseFlight {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0px) scale(1.05);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-18px) scale(0.85);
+  }
+  85% {
+    opacity: 0.55;
+    transform: translateY(-34px) scale(0.32);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scale(0.06);
+  }
+}
+
+.animate-owl-chase {
+  animation: owlChaseFlight 4.4s cubic-bezier(0.35, 0, 0.2, 1) forwards;
+}
